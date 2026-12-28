@@ -2,7 +2,7 @@
 <html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-XaRpSTiv7MS8t9Fd+JtXe8DMi+gFPb7ipM7vmMh/19U='; script-src 'sha256-72St1BFV5KwMD+DicDsgeTil7PrtWET6YWBB18PCUow=' 'sha256-CfA4YoP4FZ2ImpjDr+70SulTOBWEBh4iUKXXA8DUvRE=' 'sha256-PqhmcctVvyWMrdwmPhz7L4mWtYp6H0q65jngvRwBaek='; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-XaRpSTiv7MS8t9Fd+JtXe8DMi+gFPb7ipM7vmMh/19U='; script-src 'sha256-72St1BFV5KwMD+DicDsgeTil7PrtWET6YWBB18PCUow=' 'sha256-CfA4YoP4FZ2ImpjDr+70SulTOBWEBh4iUKXXA8DUvRE=' 'sha256-nMj1zNv7MEAzPsfRz5WBvE12ADMEAbeG5B45rxIls0g='; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Desplegar $MKVK en Polygon — Makiaveloconk</title>
   <meta name="description" content="Despliegue del token Makiaveloconk ($MKVK) en Polygon firmado desde tu billetera, con verificación y bloqueo del reparto del equipo.">
@@ -324,11 +324,26 @@ input[type='number'] {
 
       <section class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
         <h2 class="font-title text-title-lg">1. Red</h2>
-        <div class="flex flex-wrap gap-gutter-sm">
-          <button type="button" data-chain="0x13882" class="chain-button inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Amoy (pruebas)</button>
-          <button type="button" data-chain="0x89" class="chain-button inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Polygon (137)</button>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm">
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-chain="0x89" aria-pressed="false" class="chain-button inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">public</span>
+              <span>Polygon (137)</span>
+            </button>
+            <button type="button" data-chain="0x13882" aria-pressed="false" class="chain-button inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">science</span>
+              <span>Amoy (80002 · pruebas)</span>
+            </button>
+          </div>
+          <label class="flex items-center gap-gutter-xs sm:ml-auto">
+            <span class="sr-only">Elegir red</span>
+            <select id="chain-select" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              <option value="0x89">Polygon (137)</option>
+              <option value="0x13882">Amoy (80002 · pruebas)</option>
+            </select>
+          </label>
         </div>
-        <p id="network-status" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Conecta la billetera para empezar.</p>
+        <p id="network-status" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Elige Polygon (137) o Amoy (80002) y conecta tu billetera.</p>
       </section>
 
       <section class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
@@ -339,8 +354,8 @@ input[type='number'] {
             <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Duración del minado</span>
             <select id="duration" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
               <option value="20">20 años</option>
-              <option value="25" selected>25 años</option>
-              <option value="30">30 años</option>
+              <option value="25">25 años</option>
+              <option value="30" selected>30 años (recomendado)</option>
               <option value="50">50 años</option>
             </select>
           </label>
@@ -348,8 +363,8 @@ input[type='number'] {
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Valor por NFT</span>
             <select id="nft-reward" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
-              <option value="500">500 $MKVK por edición</option>
-              <option value="1000" selected>1.000 $MKVK por edición</option>
+              <option value="500" selected>500 $MKVK por edición (recomendado)</option>
+              <option value="1000">1.000 $MKVK por edición</option>
               <option value="1320">1.320 $MKVK por edición</option>
             </select>
           </label>
@@ -372,6 +387,25 @@ input[type='number'] {
 
       <section class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
         <h2 class="font-title text-title-lg">3. Despliegue</h2>
+
+        <div id="resume-box" class="flex flex-col gap-gutter-sm p-gutter-md rounded-xl bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-primary dark:border-dark-primary-container">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-lg">Continuar despliegue en Polygon (pasos 4 al 8)</h3>
+            <span class="px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-sm">Sin duplicar token</span>
+          </div>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Ya existen en Polygon tu token y tu pool de 30 años (pasos 1–3). Este botón <strong>no vuelve a desplegar el token ni el pool</strong>: solo completa NFTs, cofre, fondeo del cofre, bloqueo del equipo y fondeo del bloqueo.
+          </p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs font-mono text-label-sm">
+            <div><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Token $MKVK (ya creado)</dt><dd class="break-all text-light-primary dark:text-dark-primary">0x91Ad12f762419Bbd22B9DD2195086F60dc746c66</dd></div>
+            <div><dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Pool 30 años (ya creado)</dt><dd class="break-all text-light-primary dark:text-dark-primary">0xC45b44223B2EBC67051112C4Effa8B0036b347a7</dd></div>
+          </dl>
+          <button id="resume-deploy" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
+            <span id="resume-label">Completar pasos 4–8 en Polygon</span>
+          </button>
+          <p id="resume-note" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cada paso completado se guarda automáticamente para no repetirlo.</p>
+        </div>
 
         <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-xl bg-light-surface-container-high dark:bg-dark-surface-container-high">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
@@ -397,7 +431,7 @@ input[type='number'] {
 
         <button id="deploy" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed">
           <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
-          <span id="deploy-label">Desplegar en Polygon</span>
+          <span id="deploy-label">Despliegue nuevo desde cero (no usar si ya creaste el token)</span>
         </button>
         <ol id="steps" class="flex flex-col gap-gutter-xs font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></ol>
       </section>
@@ -1014,6 +1048,15 @@ window.MKVK_CONTRACTS = {"compiler":"0.8.26+commit.8a97fa7a","optimizer":{"enabl
     if (deployButton && !state.running) {
       deployButton.disabled = !wallet.connected || !SUPPORTED[wallet.chainId];
     }
+    document.querySelectorAll('[data-chain]').forEach((btn) => {
+      const active = wallet.connected && wallet.chainId === btn.dataset.chain;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'chain-button inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02]'
+        : 'chain-button inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02]';
+    });
+    const sel = byId('chain-select');
+    if (sel && SUPPORTED[wallet.chainId]) sel.value = wallet.chainId;
     renderDeployLabel();
   }
 
@@ -1021,7 +1064,7 @@ window.MKVK_CONTRACTS = {"compiler":"0.8.26+commit.8a97fa7a","optimizer":{"enabl
     const label = byId('deploy-label');
     if (!label) return;
     const chain = SUPPORTED[Wallet.state.chainId];
-    label.textContent = chain ? `Desplegar en ${chain.name}` : 'Elige una red compatible';
+    label.textContent = chain ? `Nuevo despliegue desde cero en ${chain.name} (solo si no existe token)` : 'Elige una red compatible';
   }
 
   function config() {
@@ -1491,6 +1534,180 @@ window.MKVK_CONTRACTS = {"compiler":"0.8.26+commit.8a97fa7a","optimizer":{"enabl
     toast('Despliegue completado.');
   }
 
+  const KNOWN_DEPLOY = {
+    chainId: '0x89',
+    token: '0x91Ad12f762419Bbd22B9DD2195086F60dc746c66',
+    pool: '0xC45b44223B2EBC67051112C4Effa8B0036b347a7',
+  };
+  const RESUME_KEY = 'mkvk.resume.v1';
+
+  function readResume() {
+    try {
+      const s = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null');
+      return s && s.token === KNOWN_DEPLOY.token ? s : { ...KNOWN_DEPLOY };
+    } catch {
+      return { ...KNOWN_DEPLOY };
+    }
+  }
+
+  function saveResume(data) {
+    localStorage.setItem(RESUME_KEY, JSON.stringify(data));
+    state.addresses = {
+      token: data.token,
+      pool: data.pool,
+      nft: data.nft,
+      vault: data.vault,
+      lock: data.lock,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ chainId: '0x89', ...state.addresses }));
+  }
+
+  async function resumeDeploy() {
+    if (state.running) return;
+    if (!Wallet.state.connected) {
+      const conn = await Wallet.connect();
+      if (!conn || !conn.ok) {
+        toast((conn && conn.error) || 'Conecta MetaMask primero.');
+        return;
+      }
+      renderWallet();
+    }
+    if (Wallet.state.chainId !== '0x89') {
+      const sw = await Wallet.switchChain('0x89');
+      await Wallet.refresh();
+      renderWallet();
+      if (!sw || !sw.ok || Wallet.state.chainId !== '0x89') {
+        toast('Cambia a Polygon (137) en MetaMask.');
+        return;
+      }
+    }
+
+    const { lockTeam, nftReward, vaultFunding } = config();
+    const wallet = Wallet.state.address;
+    const saved = readResume();
+    saveResume(saved);
+
+    const steps = [
+      {
+        id: 'nft',
+        label: 'Paso 4 · Desplegar la colección de 1.000 NFTs',
+        isDone: () => Boolean(saved.nft),
+        async run() {
+          const data = ARTIFACTS.contracts.nft.bytecode;
+          const receipt = await send({ data, label: 'Colección NFT' });
+          saved.nft = receipt.contractAddress;
+          saveResume(saved);
+        },
+      },
+      {
+        id: 'vault',
+        label: 'Paso 5 · Desplegar el cofre que paga $MKVK por NFT',
+        isDone: () => Boolean(saved.vault),
+        async run() {
+          const args = [saved.token, saved.nft, nftReward];
+          const data =
+            ARTIFACTS.contracts.vault.bytecode +
+            encodeArgs(['address', 'address', 'uint256'], args);
+          const receipt = await send({ data, label: 'Cofre de NFTs' });
+          saved.vault = receipt.contractAddress;
+          saveResume(saved);
+        },
+      },
+      {
+        id: 'fund-vault',
+        label: `Paso 6 · Transferir ${fmt(Number(vaultFunding / E18), 0)} $MKVK al cofre`,
+        isDone: async () => (await tokenBalance(saved.token, saved.vault)) >= vaultFunding,
+        async run() {
+          const data = `0x${SELECTORS.transfer}${encodeAddress(saved.vault)}${hex(vaultFunding)}`;
+          await send({ to: saved.token, data, label: 'Fondeo del cofre' });
+          const balance = await tokenBalance(saved.token, saved.vault);
+          if (balance < vaultFunding) throw new Error('El cofre no recibió la asignación completa.');
+          saved.vaultFunded = true;
+          saveResume(saved);
+        },
+      },
+    ];
+
+    if (lockTeam) {
+      steps.push(
+        {
+          id: 'lock',
+          label: 'Paso 7 · Desplegar el bloqueo del equipo (1 año + 2 años lineales)',
+          isDone: () => Boolean(saved.lock),
+          async run() {
+            const start = BigInt((await latestTimestamp()) + 120);
+            const args = [saved.token, wallet, start, YEAR, 3n * YEAR, TEAM];
+            const data =
+              ARTIFACTS.contracts.lock.bytecode +
+              encodeArgs(['address', 'address', 'uint256', 'uint256', 'uint256', 'uint256'], args);
+            const receipt = await send({ data, label: 'Bloqueo del equipo' });
+            saved.lock = receipt.contractAddress;
+            saveResume(saved);
+          },
+        },
+        {
+          id: 'fund-lock',
+          label: 'Paso 8 · Transferir 880.000 $MKVK al bloqueo',
+          isDone: async () => (await tokenBalance(saved.token, saved.lock)) >= TEAM,
+          async run() {
+            const data = `0x${SELECTORS.transfer}${encodeAddress(saved.lock)}${hex(TEAM)}`;
+            await send({ to: saved.token, data, label: 'Fondeo del bloqueo' });
+            const balance = await tokenBalance(saved.token, saved.lock);
+            if (balance < TEAM) throw new Error('El bloqueo no recibió la asignación completa.');
+            saved.lockFunded = true;
+            saveResume(saved);
+          },
+        },
+      );
+    }
+
+    state.running = true;
+    state.steps = steps.map((step) => ({ ...step, status: 'pending' }));
+    renderSteps();
+    const btn = byId('resume-deploy');
+    if (btn) btn.disabled = true;
+    const fullBtn = byId('deploy');
+    if (fullBtn) fullBtn.disabled = true;
+    const lbl = byId('resume-label');
+    if (lbl) lbl.textContent = 'Ejecutando pasos 4–8…';
+
+    for (const step of state.steps) {
+      step.status = 'active';
+      renderSteps();
+      try {
+        const done = await step.isDone();
+        if (done) {
+          step.status = 'done';
+          step.detail = 'ya completado';
+          renderSteps();
+          continue;
+        }
+        await step.run();
+        step.status = 'done';
+      } catch (error) {
+        step.status = 'error';
+        step.detail = explain(error);
+        renderSteps();
+        toast(`Paso fallido: ${step.label}`);
+        const note = byId('resume-note');
+        if (note) note.textContent = `Se detuvo en: ${step.label}. Puedes volver a pulsar el botón para continuar sin duplicar lo ya hecho.`;
+        state.running = false;
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.textContent = 'Reanudar pasos pendientes';
+        return;
+      }
+      renderSteps();
+    }
+
+    state.running = false;
+    if (btn) btn.disabled = false;
+    if (lbl) lbl.textContent = 'Pasos 4–8 completados';
+    const note = byId('resume-note');
+    if (note) note.textContent = 'Todo desplegado y fondeado correctamente en Polygon (137).';
+    renderResult();
+    toast('Despliegue completo en Polygon.');
+  }
+
   // ---------- eventos ----------
 
   function wire() {
@@ -1507,16 +1724,35 @@ window.MKVK_CONTRACTS = {"compiler":"0.8.26+commit.8a97fa7a","optimizer":{"enabl
       });
     });
 
+    async function selectChain(targetChain) {
+      if (!Wallet.state.connected) {
+        const conn = await Wallet.connect();
+        if (!conn || !conn.ok) {
+          toast((conn && conn.error) || 'Conecta MetaMask primero.');
+          return;
+        }
+      }
+      const result = await Wallet.switchChain(targetChain);
+      if (!result || !result.ok) {
+        toast((result && result.error) || 'No se pudo cambiar de red');
+      } else {
+        toast(`Red activa: ${SUPPORTED[targetChain].name}`);
+      }
+      await Wallet.refresh();
+      renderWallet();
+      preflight();
+    }
+
     document.querySelectorAll('[data-chain]').forEach((button) => {
-      button.addEventListener('click', async () => {
-        const result = await Wallet.switchChain(button.dataset.chain);
-        if (!result.ok) toast(result.error || 'No se pudo cambiar de red');
-        await Wallet.refresh();
-        renderWallet();
-      });
+      button.addEventListener('click', () => selectChain(button.dataset.chain));
     });
+    const chainSelect = byId('chain-select');
+    if (chainSelect) {
+      chainSelect.addEventListener('change', () => selectChain(chainSelect.value));
+    }
 
     byId('duration').addEventListener('change', renderNumbers);
+    byId('resume-deploy').addEventListener('click', resumeDeploy);
     byId('deploy').addEventListener('click', deploy);
     byId('preflight').addEventListener('click', preflight);
     byId('burn-old').addEventListener('click', burnOld);
@@ -1604,6 +1840,8 @@ window.MKVK_CONTRACTS = {"compiler":"0.8.26+commit.8a97fa7a","optimizer":{"enabl
       preflight();
       oldBalance();
     }
+    const rbtn = byId('resume-deploy');
+    if (rbtn) rbtn.disabled = false;
     Wallet.onChange(() => {
       if (!byId('treasury').value) byId('treasury').placeholder = Wallet.state.address || '0x…';
     });
