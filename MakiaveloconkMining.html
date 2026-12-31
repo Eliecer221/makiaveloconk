@@ -2,7 +2,7 @@
 <html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-W0bE6vwG49xWB9cqG7SO6FsJFHWxOmK87be8zUFwohQ='; script-src 'sha256-ErGOAbjMTyxiZ8iK1/gl3ofUoqj0gAIZC10EYQrlrL8=' 'sha256-9s2lEduM3w7lZmkz7h4yVxYSjGfPrOpOPY5YVvVtz18=' 'sha256-EE4CXmGqCULuhCx3opqyhfIEATAA1+qp3qsPxuplhng=' 'sha256-lzlf786tWiAlatXBvdXeYLwMQwOEDEoYWhSkCPdRUms=' 'sha256-xEQiB538kmKZOmi0cFvU6WRQB/0QeBKqd1uifXvSXVc='; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-W0bE6vwG49xWB9cqG7SO6FsJFHWxOmK87be8zUFwohQ='; script-src 'sha256-ErGOAbjMTyxiZ8iK1/gl3ofUoqj0gAIZC10EYQrlrL8=' 'sha256-9s2lEduM3w7lZmkz7h4yVxYSjGfPrOpOPY5YVvVtz18=' 'sha256-EE4CXmGqCULuhCx3opqyhfIEATAA1+qp3qsPxuplhng=' 'sha256-5atoJjcxE8MJfYFbzXHIQA9gFqcqsO0tzLuwLk8C1j8=' 'sha256-MDskHQiJ4VpE+d3fn0u4HMkdPKqDqUfepEkm8AnwXX0='; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panel de minado — Makiaveloconk ($MKVK)</title>
   <meta name="description" content="Panel de minado de Makiaveloconk: bloques de 2 s, cupo semanal de 10 $MKVK y control de recompensas en tiempo real." />
@@ -516,12 +516,68 @@ body.mkvk-locked { overflow: hidden; }
             </p>
           </div>
 
-          <p class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <p id="mining-demo-note" class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <span class="material-symbols-outlined text-title-lg text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">science</span>
             <span>Modo demostración: este panel simula la época de minado en tu navegador. No firma transacciones ni se conecta a la cadena.</span>
           </p>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div id="mining-real" class="flex flex-col gap-gutter-lg" hidden>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Aportado al pool</span>
+                <span id="real-staked" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">0.00</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Recompensa pendiente</span>
+                <span id="real-pending" class="font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums">0.00</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cupo de esta semana</span>
+                <span id="real-cap" class="font-mono text-title-lg text-light-secondary dark:text-dark-secondary tabular-nums">0.00 / 10.00</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">En tu billetera</span>
+                <span id="real-wallet" class="font-mono text-title-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">0.00</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="pool-indicator" class="w-2.5 h-2.5 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+                  <span id="pool-status" class="font-label text-label-lg">Conecta tu billetera</span>
+                </div>
+                <a id="real-contract" class="font-mono text-label-sm text-light-primary dark:text-dark-primary break-all" href="https://polygonscan.com/address/0xC45b44223B2EBC67051112C4Effa8B0036b347a7" target="_blank" rel="noopener noreferrer">0xC45b…47a7</a>
+              </div>
+
+              <label for="stake-amount" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cantidad de $MKVK</label>
+              <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                <input id="stake-amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"
+                  class="flex-1 px-gutter-md py-2.5 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md" />
+                <button id="btn-stake" type="button"
+                  class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98]">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">savings</span>
+                  <span>Aportar</span>
+                </button>
+                <button id="btn-unstake" type="button"
+                  class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">undo</span>
+                  <span>Retirar</span>
+                </button>
+                <button id="btn-claim-pool" type="button"
+                  class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">paid</span>
+                  <span>Reclamar</span>
+                </button>
+              </div>
+
+              <p id="pool-message" role="status" aria-live="polite" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Las recompensas se devengan mientras tu $MKVK está aportado. Reclamar respeta el cupo de 10 $MKVK por semana.
+              </p>
+            </div>
+          </div>
+
+          <div id="mining-sim" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
             <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
 
@@ -644,7 +700,8 @@ body.mkvk-locked { overflow: hidden; }
           </nav>
         </div>
         <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Panel de demostración sin conexión on-chain. Las criptomonedas son volátiles y puedes perder tu inversión: esto no es asesoría financiera.
+          <span id="mining-footer-note">Panel conectado al contrato MiningPool en Polygon: aportar, retirar y reclamar son transacciones reales que firmas en tu billetera.</span>
+          Las criptomonedas son volátiles y puedes perder tu inversión: esto no es asesoría financiera.
         </p>
         <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© <span data-current-year>2026</span> Makiaveloconk.</p>
       </div>
@@ -1582,6 +1639,7 @@ body.mkvk-locked { overflow: hidden; }
 (function () {
   const MKVK = {
     contract: '0x91Ad12f762419Bbd22B9DD2195086F60dc746c66',
+    pool: '0xC45b44223B2EBC67051112C4Effa8B0036b347a7',
     supply: 11_000_000,
     price: 0.00428,
     liquidity: 51800,
@@ -2195,6 +2253,239 @@ body.mkvk-locked { overflow: hidden; }
     tickHandle = setInterval(tick, blockMs);
   }
 })();
+  // ---------- modo real: aportar, retirar y reclamar contra MiningPool ----------
+  const DEPLOY_KEY = 'mkvk.deploy.v1';
+  const SEL = {
+    stake: '0xa694fc3a',
+    unstake: '0x2e17de78',
+    claim: '0x4e71d92d',
+    pending: '0x5eebea20',
+    staked: '0x98807d84',
+    claimed: '0x8b0073eb',
+    weeklyCap: '0x4f8d32be',
+    balanceOf: '0x70a08231',
+    allowance: '0xdd62ed3e',
+    approve: '0x095ea7b3',
+  };
+  const EXPLORER = { '0x89': 'https://polygonscan.com', '0x13882': 'https://amoy.polygonscan.com' };
+
+  function poolTarget() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(DEPLOY_KEY) || 'null');
+    } catch {
+      saved = null;
+    }
+    const address = (saved && saved.pool) || MKVK.pool;
+    const token = (saved && saved.token) || MKVK.contract;
+    if (!address || !token) return null;
+    const chainId = String((saved && saved.chainId) || '0x89').toLowerCase();
+    return { pool: address, token, chainId };
+  }
+
+  const pad = (hex) => hex.replace(/^0x/, '').toLowerCase().padStart(64, '0');
+  const fromWei = (hex) => Number(BigInt(hex && hex !== '0x' ? hex : '0')) / 1e18;
+
+  function toWei(text) {
+    const value = String(text || '').trim().replace(',', '.');
+    if (!/^\d+(\.\d{0,18})?$/.test(value)) return null;
+    const [whole, frac = ''] = value.split('.');
+    const wei = BigInt(whole) * 10n ** 18n + BigInt((frac + '0'.repeat(18)).slice(0, 18));
+    return wei > 0n ? wei : null;
+  }
+
+  function poolApi() {
+    const api = wallet();
+    return api.getProvider ? api.getProvider() : null;
+  }
+
+  async function poolCall(to, data) {
+    const provider = poolApi();
+    if (!provider) throw new Error('Conecta tu billetera.');
+    return provider.request({ method: 'eth_call', params: [{ to, data }, 'latest'] });
+  }
+
+  async function poolSend(to, data) {
+    const provider = poolApi();
+    const api = wallet();
+    const hash = await provider.request({
+      method: 'eth_sendTransaction',
+      params: [{ from: api.state.address, to, data }],
+    });
+    for (let attempt = 0; attempt < 240; attempt += 1) {
+      const receipt = await provider.request({ method: 'eth_getTransactionReceipt', params: [hash] });
+      if (receipt && receipt.blockNumber) {
+        if (receipt.status && receipt.status !== '0x1') throw new Error('La transacción se revirtió.');
+        return receipt;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+    throw new Error('La transacción no confirmó a tiempo.');
+  }
+
+  function explainPoolError(error) {
+    const raw = String((error && (error.shortMessage || error.message)) || '');
+    if (/WeeklyCapReached/.test(raw)) return 'Ya usaste el cupo de 10 $MKVK de esta semana.';
+    if (/NothingToClaim/.test(raw)) return 'No tienes recompensas pendientes.';
+    if (/PoolEmpty/.test(raw)) return 'El pool está vacío.';
+    if (/ZeroAmount/.test(raw)) return 'Escribe una cantidad mayor que cero.';
+    if (/InsufficientAllowance|allowance/i.test(raw)) return 'Autoriza primero el gasto del pool.';
+    if (/insufficient funds/i.test(raw)) return 'No tienes POL suficiente para el gas.';
+    if (/rejected|denied/i.test(raw)) return 'Cancelaste la firma en la billetera.';
+    return raw || 'No se pudo completar la operación.';
+  }
+
+  async function refreshPool() {
+    const api = wallet();
+    const target = window.MKVKPoolTarget;
+    if (!target) return;
+    const connected = api.state.connected;
+    const sameChain = String(api.state.chainId).toLowerCase() === target.chainId;
+    elsPool.status.textContent = !connected
+      ? 'Conecta tu billetera'
+      : sameChain
+        ? `Conectado · ${shortAddress(api.state.address)}`
+        : 'Cambia a Polygon';
+    elsPool.indicator.className =
+      connected && sameChain
+        ? 'w-2.5 h-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container pulse-dot'
+        : 'w-2.5 h-2.5 rounded-full bg-light-outline dark:bg-dark-outline';
+    if (!connected || !sameChain) return;
+    try {
+      const user = pad(api.state.address);
+      const [staked, pending, claimed, cap, balance] = await Promise.all([
+        poolCall(target.pool, SEL.staked + user),
+        poolCall(target.pool, SEL.pending + user),
+        poolCall(target.pool, SEL.claimed + user),
+        poolCall(target.pool, SEL.weeklyCap),
+        poolCall(target.token, SEL.balanceOf + user),
+      ]);
+      const capValue = fromWei(cap);
+      elsPool.staked.textContent = fmt(fromWei(staked), 2);
+      elsPool.pending.textContent = fmt(fromWei(pending), 4);
+      elsPool.cap.textContent = `${fmt(fromWei(claimed), 2)} / ${fmt(capValue, 2)}`;
+      elsPool.wallet.textContent = fmt(fromWei(balance), 2);
+    } catch (error) {
+      elsPool.message.textContent = explainPoolError(error);
+    }
+  }
+
+  async function stakeAction() {
+    const api = wallet();
+    const target = window.MKVKPoolTarget;
+    if (!api.state.connected) {
+      elsPool.message.textContent = 'Conecta tu billetera para aportar.';
+      api.connect && api.connect();
+      return;
+    }
+    if (String(api.state.chainId).toLowerCase() !== target.chainId) {
+      elsPool.message.textContent = 'Cambia a la red Polygon.';
+      api.switchChain && api.switchChain(target.chainId);
+      return;
+    }
+    const amount = toWei(elsPool.amount.value);
+    if (!amount) {
+      elsPool.message.textContent = 'Escribe una cantidad válida.';
+      return;
+    }
+    try {
+      const user = pad(api.state.address);
+      const allowance = BigInt(
+        await poolCall(target.token, SEL.allowance + user + pad(target.pool))
+      );
+      if (allowance < amount) {
+        elsPool.message.textContent = 'Autorizando el gasto del pool…';
+        await poolSend(target.token, SEL.approve + pad(target.pool) + amount.toString(16).padStart(64, '0'));
+      }
+      elsPool.message.textContent = 'Firmando el aporte…';
+      await poolSend(target.pool, SEL.stake + amount.toString(16).padStart(64, '0'));
+      elsPool.message.textContent = 'Aporte confirmado.';
+      showToast('Aporte confirmado');
+      elsPool.amount.value = '';
+      await refreshPool();
+    } catch (error) {
+      elsPool.message.textContent = explainPoolError(error);
+    }
+  }
+
+  async function unstakeAction() {
+    const api = wallet();
+    const target = window.MKVKPoolTarget;
+    if (!api.state.connected) {
+      elsPool.message.textContent = 'Conecta tu billetera para retirar.';
+      return;
+    }
+    const amount = toWei(elsPool.amount.value);
+    if (!amount) {
+      elsPool.message.textContent = 'Escribe la cantidad que quieres retirar.';
+      return;
+    }
+    try {
+      elsPool.message.textContent = 'Firmando el retiro…';
+      await poolSend(target.pool, SEL.unstake + amount.toString(16).padStart(64, '0'));
+      elsPool.message.textContent = 'Retiro confirmado.';
+      showToast('Retiro confirmado');
+      elsPool.amount.value = '';
+      await refreshPool();
+    } catch (error) {
+      elsPool.message.textContent = explainPoolError(error);
+    }
+  }
+
+  async function claimPoolAction() {
+    const api = wallet();
+    const target = window.MKVKPoolTarget;
+    if (!api.state.connected) {
+      elsPool.message.textContent = 'Conecta tu billetera para reclamar.';
+      return;
+    }
+    try {
+      elsPool.message.textContent = 'Firmando el reclamo…';
+      await poolSend(target.pool, SEL.claim);
+      elsPool.message.textContent = 'Reclamo confirmado. El $MKVK ya está en tu billetera.';
+      showToast('$MKVK reclamados');
+      await refreshPool();
+    } catch (error) {
+      elsPool.message.textContent = explainPoolError(error);
+    }
+  }
+
+  const elsPool = {
+    root: document.getElementById('mining-real'),
+    staked: document.getElementById('real-staked'),
+    pending: document.getElementById('real-pending'),
+    cap: document.getElementById('real-cap'),
+    wallet: document.getElementById('real-wallet'),
+    status: document.getElementById('pool-status'),
+    indicator: document.getElementById('pool-indicator'),
+    contract: document.getElementById('real-contract'),
+    amount: document.getElementById('stake-amount'),
+    message: document.getElementById('pool-message'),
+  };
+
+  const poolTargetValue = poolTarget();
+  if (poolTargetValue && elsPool.root) {
+    window.MKVKPoolTarget = poolTargetValue;
+    const demoNote = document.getElementById('mining-demo-note');
+    const sim = document.getElementById('mining-sim');
+    if (demoNote) demoNote.hidden = true;
+    if (sim) sim.hidden = true;
+    elsPool.root.hidden = false;
+    const explorer = EXPLORER[poolTargetValue.chainId] || EXPLORER['0x89'];
+    elsPool.contract.href = `${explorer}/address/${poolTargetValue.pool}`;
+    elsPool.contract.textContent = poolTargetValue.pool;
+    if (state.mining) stop('');
+    const stakeBtn = document.getElementById('btn-stake');
+    const unstakeBtn = document.getElementById('btn-unstake');
+    const claimBtn = document.getElementById('btn-claim-pool');
+    if (stakeBtn) stakeBtn.addEventListener('click', stakeAction);
+    if (unstakeBtn) unstakeBtn.addEventListener('click', unstakeAction);
+    if (claimBtn) claimBtn.addEventListener('click', claimPoolAction);
+    wallet().onChange && wallet().onChange(() => refreshPool());
+    refreshPool();
+    setInterval(refreshPool, 20000);
+  }
+
 
 </script>
 </body>
