@@ -2,7 +2,7 @@
 <html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-W0bE6vwG49xWB9cqG7SO6FsJFHWxOmK87be8zUFwohQ='; script-src 'sha256-ErGOAbjMTyxiZ8iK1/gl3ofUoqj0gAIZC10EYQrlrL8=' 'sha256-9s2lEduM3w7lZmkz7h4yVxYSjGfPrOpOPY5YVvVtz18=' 'sha256-EE4CXmGqCULuhCx3opqyhfIEATAA1+qp3qsPxuplhng=' 'sha256-5atoJjcxE8MJfYFbzXHIQA9gFqcqsO0tzLuwLk8C1j8=' 'sha256-MDskHQiJ4VpE+d3fn0u4HMkdPKqDqUfepEkm8AnwXX0='; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-W0bE6vwG49xWB9cqG7SO6FsJFHWxOmK87be8zUFwohQ='; script-src 'sha256-ErGOAbjMTyxiZ8iK1/gl3ofUoqj0gAIZC10EYQrlrL8=' 'sha256-9s2lEduM3w7lZmkz7h4yVxYSjGfPrOpOPY5YVvVtz18=' 'sha256-EE4CXmGqCULuhCx3opqyhfIEATAA1+qp3qsPxuplhng=' 'sha256-5atoJjcxE8MJfYFbzXHIQA9gFqcqsO0tzLuwLk8C1j8=' 'sha256-HVx5Iamjh3EOZdL2lODkc4jxS0RNXZ4hXsvpoFJUkfE='; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panel de minado — Makiaveloconk ($MKVK)</title>
   <meta name="description" content="Panel de minado de Makiaveloconk: bloques de 2 s, cupo semanal de 10 $MKVK y control de recompensas en tiempo real." />
@@ -2252,7 +2252,6 @@ body.mkvk-locked { overflow: hidden; }
     log('Minado reanudado automáticamente.');
     tickHandle = setInterval(tick, blockMs);
   }
-})();
   // ---------- modo real: aportar, retirar y reclamar contra MiningPool ----------
   const DEPLOY_KEY = 'mkvk.deploy.v1';
   const SEL = {
@@ -2471,9 +2470,12 @@ body.mkvk-locked { overflow: hidden; }
     if (demoNote) demoNote.hidden = true;
     if (sim) sim.hidden = true;
     elsPool.root.hidden = false;
-    const explorer = EXPLORER[poolTargetValue.chainId] || EXPLORER['0x89'];
-    elsPool.contract.href = `${explorer}/address/${poolTargetValue.pool}`;
-    elsPool.contract.textContent = poolTargetValue.pool;
+    try {
+      const explorer = EXPLORER[poolTargetValue.chainId] || EXPLORER['0x89'];
+      if (elsPool.contract) {
+        elsPool.contract.href = `${explorer}/address/${poolTargetValue.pool}`;
+        elsPool.contract.textContent = poolTargetValue.pool;
+      }
     if (state.mining) stop('');
     const stakeBtn = document.getElementById('btn-stake');
     const unstakeBtn = document.getElementById('btn-unstake');
@@ -2481,11 +2483,14 @@ body.mkvk-locked { overflow: hidden; }
     if (stakeBtn) stakeBtn.addEventListener('click', stakeAction);
     if (unstakeBtn) unstakeBtn.addEventListener('click', unstakeAction);
     if (claimBtn) claimBtn.addEventListener('click', claimPoolAction);
-    wallet().onChange && wallet().onChange(() => refreshPool());
-    refreshPool();
-    setInterval(refreshPool, 20000);
+      wallet().onChange && wallet().onChange(() => refreshPool());
+      refreshPool();
+      setInterval(refreshPool, 20000);
+    } catch (error) {
+      elsPool.message.textContent = `No se pudo activar el panel: ${error.message}`;
+    }
   }
-
+})();
 
 </script>
 </body>
