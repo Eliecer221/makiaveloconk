@@ -2,7 +2,7 @@
 <html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-W0bE6vwG49xWB9cqG7SO6FsJFHWxOmK87be8zUFwohQ='; script-src 'sha256-ErGOAbjMTyxiZ8iK1/gl3ofUoqj0gAIZC10EYQrlrL8=' 'sha256-9s2lEduM3w7lZmkz7h4yVxYSjGfPrOpOPY5YVvVtz18=' 'sha256-EE4CXmGqCULuhCx3opqyhfIEATAA1+qp3qsPxuplhng=' 'sha256-dlF63Tvn/83fUXn0+njnUQhr+UfWGQ2spnmE3RmLJl4=' 'sha256-cIH6gFAO3s4/9XEcvXE2ktDwjBUIigkOtBK57JzvdG4='; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-elOrifFTYflW2G0JDbf0YngvN6VW2SnmuBDiNAYX2Pw=' 'sha256-dx4VJMgRqZIhAgNXbj2THuUcycIxxzsa72iQpEVEzvg=' 'sha256-W0bE6vwG49xWB9cqG7SO6FsJFHWxOmK87be8zUFwohQ='; script-src 'sha256-ErGOAbjMTyxiZ8iK1/gl3ofUoqj0gAIZC10EYQrlrL8=' 'sha256-9s2lEduM3w7lZmkz7h4yVxYSjGfPrOpOPY5YVvVtz18=' 'sha256-EE4CXmGqCULuhCx3opqyhfIEATAA1+qp3qsPxuplhng=' 'sha256-dlF63Tvn/83fUXn0+njnUQhr+UfWGQ2spnmE3RmLJl4=' 'sha256-nVpIC/mFGnYEfHtiWltTJ76zLhSe0MT1WKJ/PbD9LYw='; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Desplegar $MKVK en Polygon — Makiaveloconk</title>
   <meta name="description" content="Despliegue del token Makiaveloconk ($MKVK) en Polygon firmado desde tu billetera, con verificación y bloqueo del reparto del equipo.">
@@ -2366,7 +2366,9 @@ window.MKVK_CONTRACTS = {"compiler":"0.8.26+commit.8a97fa7a","optimizer":{"enabl
     }
 
     state.running = true;
-    state.addresses = {};
+    // Las direcciones ya conocidas (enlace, localStorage o despliegue previo) se conservan:
+    // así el boton completa solo lo que falta en vez de volver a crear el token.
+    state.addresses = { ...state.addresses };
     state.steps = buildSteps().map((step) => ({ ...step, status: 'pending' }));
     renderSteps();
     byId('deploy').disabled = true;
